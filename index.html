@@ -22,6 +22,10 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e293b 55%,#78350f);color:var(--ink);min-height:100vh}
   .wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+  .topnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+  .topnav a{color:#fde68a;text-decoration:none;font-weight:650;font-size:14px;padding:8px 13px;border:1px solid rgba(253,230,138,.4);border-radius:99px}
+  .topnav a:hover{background:rgba(245,158,11,.18)}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-bottom:10px}
   header{color:#fff;text-align:center;padding:26px 0 8px}
   header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#fcd34d;font-weight:700}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0}
@@ -60,6 +64,14 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Main">
+    <a href="/">Calculator</a>
+    <a href="/appliance-lifespan.html">Lifespan Guide</a>
+    <a href="/appliance-repair-costs.html">Repair Costs</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy</a>
+  </nav>
   <header>
     <div class="kicker">Free tool · No sign-up</div>
     <h1>Repair or Replace Your Appliance?</h1>
@@ -142,6 +154,19 @@
   </section>
 
   <section class="card">
+    <h2>Guides: repair or replace, appliance by appliance</h2>
+    <p>Not sure what a repair should cost, or whether your machine is simply old? Start with these guides, then run your numbers above.</p>
+    <div class="links">
+      <a href="/appliance-lifespan.html">How long appliances last<span>Typical lifespans and end-of-life signs</span></a>
+      <a href="/appliance-repair-costs.html">Average repair costs<span>Typical US price ranges by repair</span></a>
+      <a href="/washer-repair-or-replace.html">Washer: repair or replace?<span>Drain pumps, bearings, control boards</span></a>
+      <a href="/refrigerator-repair-or-replace.html">Refrigerator: repair or replace?<span>Compressors, fans, energy costs</span></a>
+      <a href="/dryer-repair-or-replace.html">Dryer: repair or replace?<span>Heating elements, belts, vent safety</span></a>
+      <a href="/dishwasher-repair-or-replace.html">Dishwasher: repair or replace?<span>Pumps, boards, leak risks</span></a>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>Frequently asked questions</h2>
     <p><strong>Is the 50% rule always right?</strong><br>Not always. A 6-year-old refrigerator with a $400 repair on a $1,600 replacement is usually worth fixing. A 12-year-old washer with a $300 repair on a $700 replacement usually is not — the next failure is likely close.</p>
     <p><strong>What if the repair quote is just a diagnostic fee?</strong><br>Use the full expected repair total if you have it. If you only have the diagnostic fee, run the calculator again with a realistic worst-case quote before deciding.</p>
@@ -149,6 +174,19 @@
   </section>
 
   <footer>
+    <nav aria-label="Footer">
+      <a href="/">Repair or Replace Calculator</a>
+      <a href="/appliance-lifespan.html">Appliance Lifespan Guide</a>
+      <a href="/appliance-repair-costs.html">Repair Cost Guide</a>
+      <a href="/washer-repair-or-replace.html">Washer</a>
+      <a href="/refrigerator-repair-or-replace.html">Refrigerator</a>
+      <a href="/dryer-repair-or-replace.html">Dryer</a>
+      <a href="/dishwasher-repair-or-replace.html">Dishwasher</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="https://appliancecodehelp.blogspot.com/">Appliance Code Help Blog</a>
+    </nav>
     <p>Free tool by <a href="https://appliancecodehelp.blogspot.com/">Appliance Code Help</a>. Estimates only — always confirm the fault and quote with a qualified technician, and never open gas, refrigerant, or high-voltage parts yourself.</p>
   </footer>
 </div>
