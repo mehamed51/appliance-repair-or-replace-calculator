@@ -4,7 +4,7 @@ A free, single-page web tool that helps homeowners decide whether to repair or
 replace a washing machine, dryer, dishwasher, refrigerator, oven/range,
 microwave, or freezer.
 
-**Live tool:** https://mehamed51.github.io/appliance-repair-or-replace-calculator/
+**Live tool:** https://appliancecodehelp.app/
 
 ## How it works
 
