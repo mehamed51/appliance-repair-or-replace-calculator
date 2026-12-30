@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Repair or Replace Calculator — Free Tool</title>
+<meta name="description" content="Should you repair or replace your washer, dryer, dishwasher, refrigerator, or oven? Enter the age, repair quote, and replacement price for a clear, free recommendation.">
+<link rel="canonical" href="https://mehamed51.github.io/appliance-repair-or-replace-calculator/">
+<meta property="og:title" content="Appliance Repair or Replace Calculator">
+<meta property="og:description" content="A free calculator that compares repair cost, appliance age, and expected lifespan.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#b45309;--accent2:#f59e0b;--line:#e2e8f0;--good:#15803d;--warn:#b45309;--bad:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e293b 55%,#78350f);color:var(--ink);min-height:100vh}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+  header{color:#fff;text-align:center;padding:26px 0 8px}
+  header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#fcd34d;font-weight:700}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0}
+  header p{color:#e2e8f0;max-width:680px;margin:0 auto;font-size:17px;line-height:1.55}
+  .card{background:var(--card);border-radius:18px;padding:26px;margin-top:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:650;margin-bottom:7px}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  select,input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;background:#fff;color:var(--ink)}
+  select:focus,input:focus{outline:3px solid rgba(245,158,11,.35);border-color:var(--accent2)}
+  button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:18px;font-weight:750;cursor:pointer}
+  button:hover{filter:brightness(1.06)}
+  #result{display:none;margin-top:24px;border-radius:14px;padding:22px;border:1.5px solid var(--line)}
+  #result h2{margin:0 0 8px;font-size:26px}
+  #result .verdict{font-size:19px;line-height:1.5}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media(max-width:680px){.stats{grid-template-columns:1fr}}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:14px}
+  .stat b{display:block;font-size:20px}
+  .stat span{color:var(--muted);font-size:13px}
+  .bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:16px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s ease}
+  section.card h2{margin-top:0}
+  section.card p,section.card li{color:#334155;line-height:1.65}
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+  .links a{display:block;padding:15px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:650}
+  .links a:hover{border-color:var(--accent2);background:#fffbeb}
+  .links a span{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+  footer{color:#cbd5e1;text-align:center;font-size:13px;line-height:1.6;margin-top:28px}
+  footer a{color:#fcd34d}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Appliance Repair or Replace Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator comparing appliance repair cost, age, and expected lifespan."}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Free tool · No sign-up</div>
+    <h1>Repair or Replace Your Appliance?</h1>
+    <p>Enter four numbers and get a clear recommendation based on the repair quote, the appliance's age, and its typical lifespan.</p>
+  </header>
+
+  <main class="card">
+    <div class="grid">
+      <div>
+        <label for="type">Appliance</label>
+        <select id="type">
+          <option value="11">Washing machine</option>
+          <option value="13">Clothes dryer</option>
+          <option value="10">Dishwasher</option>
+          <option value="13">Refrigerator</option>
+          <option value="15">Oven / range</option>
+          <option value="10">Microwave</option>
+          <option value="12">Freezer</option>
+        </select>
+      </div>
+      <div>
+        <label for="age">Age of appliance <span class="hint">(years)</span></label>
+        <input id="age" type="number" min="0" max="40" step="0.5" value="7">
+      </div>
+      <div>
+        <label for="repair">Repair quote <span class="hint">(total, $)</span></label>
+        <input id="repair" type="number" min="0" step="1" value="280">
+      </div>
+      <div>
+        <label for="replace">New appliance price <span class="hint">(incl. delivery/install, $)</span></label>
+        <input id="replace" type="number" min="1" step="1" value="850">
+      </div>
+      <div>
+        <label for="past">Repairs in the last 2 years <span class="hint">(count)</span></label>
+        <input id="past" type="number" min="0" max="10" step="1" value="0">
+      </div>
+      <div>
+        <label for="pastcost">Spent on those repairs <span class="hint">($)</span></label>
+        <input id="pastcost" type="number" min="0" step="1" value="0">
+      </div>
+    </div>
+    <button id="calc" type="button">Calculate my recommendation</button>
+
+    <div id="result" aria-live="polite">
+      <h2 id="verdictTitle"></h2>
+      <p class="verdict" id="verdictText"></p>
+      <div class="bar"><i id="scoreBar"></i></div>
+      <div class="stats">
+        <div class="stat"><b id="statRatio"></b><span>Repair quote vs. new price</span></div>
+        <div class="stat"><b id="statLife"></b><span>Expected life remaining</span></div>
+        <div class="stat"><b id="statYear"></b><span>Repair cost per extra year</span></div>
+      </div>
+      <p id="nextStep" style="margin-top:16px;line-height:1.6"></p>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>How the recommendation works</h2>
+    <p>Repair shops often use the <strong>50% rule</strong>: if a repair costs more than half the price of a new appliance, replacing usually makes more sense. Age matters just as much — a cheap repair on an appliance already past its typical lifespan often just delays the next breakdown.</p>
+    <p>This calculator combines three things:</p>
+    <ul>
+      <li><strong>Repair quote vs. replacement price</strong> — the 50% rule.</li>
+      <li><strong>Age vs. typical lifespan</strong> for that appliance type.</li>
+      <li><strong>Recent repair history</strong> — repeated breakdowns signal a machine near the end.</li>
+    </ul>
+    <p>It also compares the repair cost per expected extra year of use against the cost per year of a new appliance, so you can see the math behind the verdict.</p>
+  </section>
+
+  <section class="card">
+    <h2>Before you pay for a repair</h2>
+    <p>Many error codes have a safe, free fix — a clogged filter, a kinked drain hose, a door that is not sealing. Check the code first:</p>
+    <div class="links">
+      <a href="https://appliancecodehelp.blogspot.com/search/label/Washers">Washer error codes<span>What the code means + safe checks</span></a>
+      <a href="https://appliancecodehelp.blogspot.com/search/label/Dryers">Dryer error codes<span>Heat, airflow and sensor faults</span></a>
+      <a href="https://appliancecodehelp.blogspot.com/search/label/Dishwashers">Dishwasher error codes<span>Drain, leak and fill problems</span></a>
+      <a href="https://appliancecodehelp.blogspot.com/search/label/Refrigerators">Refrigerator error codes<span>Cooling and fan faults</span></a>
+      <a href="https://appliancecodehelp.blogspot.com/search/label/Ovens%20%26%20Ranges">Oven &amp; range codes<span>Ignition, sensor and control faults</span></a>
+      <a href="https://appliancecodehelp.blogspot.com/">All appliance guides<span>Appliance Code Help home</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <p><strong>Is the 50% rule always right?</strong><br>Not always. A 6-year-old refrigerator with a $400 repair on a $1,600 replacement is usually worth fixing. A 12-year-old washer with a $300 repair on a $700 replacement usually is not — the next failure is likely close.</p>
+    <p><strong>What if the repair quote is just a diagnostic fee?</strong><br>Use the full expected repair total if you have it. If you only have the diagnostic fee, run the calculator again with a realistic worst-case quote before deciding.</p>
+    <p><strong>Does a new appliance save energy?</strong><br>Often, especially refrigerators and washers older than 10 years. If the verdict is borderline and the appliance is old, energy savings tip the balance toward replacing.</p>
+  </section>
+
+  <footer>
+    <p>Free tool by <a href="https://appliancecodehelp.blogspot.com/">Appliance Code Help</a>. Estimates only — always confirm the fault and quote with a qualified technician, and never open gas, refrigerant, or high-voltage parts yourself.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function calc(){
+    var life=parseFloat($("type").value)||11;
+    var age=Math.max(0,parseFloat($("age").value)||0);
+    var repair=Math.max(0,parseFloat($("repair").value)||0);
+    var replace=Math.max(1,parseFloat($("replace").value)||1);
+    var past=Math.max(0,parseFloat($("past").value)||0);
+    var pastCost=Math.max(0,parseFloat($("pastcost").value)||0);
+
+    var ratio=repair/replace;
+    var remaining=Math.max(0.5,life-age);
+    var repairPerYear=(repair+pastCost)/remaining;
+    var newPerYear=replace/life;
+
+    // Score 0 (definitely repair) .. 100 (definitely replace)
+    var score=0;
+    score+=Math.min(45,ratio*70);                 // 50% rule weight
+    score+=Math.min(35,(age/life)*38);            // age vs lifespan
+    score+=Math.min(20,past*7+(pastCost>0?5:0));  // repair history
+    score=Math.max(2,Math.min(98,Math.round(score)));
+
+    var title,text,color,next;
+    if(score<38){
+      title="✅ Repair it";
+      color="var(--good)";
+      text="This repair looks worth it: "+money(repair)+" is "+Math.round(ratio*100)+"% of the "+money(replace)+" replacement price, and the appliance should still have about "+remaining.toFixed(1)+" years of typical life left.";
+      next="Next step: before paying, check the error code guide above — some faults clear with a free, safe check. Get the quote in writing, including parts and labor.";
+    }else if(score<62){
+      title="⚖️ Borderline — compare carefully";
+      color="var(--warn)";
+      text="This one is close. The repair is "+Math.round(ratio*100)+"% of the new price with about "+remaining.toFixed(1)+" years of typical life remaining, so the repair works out to roughly "+money(repairPerYear)+" per extra year versus "+money(newPerYear)+" per year for a new appliance.";
+      next="Next step: ask whether the repair includes a parts-and-labor warranty. A 12-month warranty tips this toward repairing; no warranty, or a second recent breakdown, tips it toward replacing.";
+    }else{
+      title="🔁 Replace it";
+      color="var(--bad)";
+      text="Replacement looks like the better value: the repair is "+Math.round(ratio*100)+"% of the new price and the appliance is at or near its typical "+life+"-year lifespan, so another failure is likely soon.";
+      next="Next step: put the "+money(repair)+" repair money toward the replacement instead. Measure the space and doorways first, and check whether haul-away of the old appliance is included.";
+    }
+
+    $("verdictTitle").textContent=title;
+    $("verdictTitle").style.color=color;
+    $("verdictText").textContent=text;
+    $("nextStep").textContent=next;
+    $("statRatio").textContent=Math.round(ratio*100)+"%";
+    $("statLife").textContent="~"+remaining.toFixed(1)+" years";
+    $("statYear").textContent=money(repairPerYear)+"/yr";
+    var bar=$("scoreBar");
+    bar.style.width=score+"%";
+    bar.style.background=color;
+    $("result").style.display="block";
+    $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  $("calc").addEventListener("click",calc);
+  ["type","age","repair","replace","past","pastcost"].forEach(function(id){
+    $(id).addEventListener("change",function(){ if($("result").style.display==="block") calc(); });
+  });
+})();
+</script>
+</body>
+</html>
